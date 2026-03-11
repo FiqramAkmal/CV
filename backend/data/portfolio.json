@@ -1,0 +1,41 @@
+{
+  "hero": {
+    "name": "Nama Kamu",
+    "role": "Frontend & Backend Developer",
+    "tagline": "Saya membangun produk digital yang cepat, modern, dan user-friendly.",
+    "photo": "/images/profile.svg",
+    "resumeUrl": "#"
+  },
+  "about": "Tulis cerita singkat tentang diri kamu di sini. Jelaskan pengalaman, skill, dan value yang kamu bawa.",
+  "skills": [
+    "React",
+    "TypeScript",
+    "Flask",
+    "REST API",
+    "PostgreSQL",
+    "Docker"
+  ],
+  "projects": [
+    {
+      "title": "Project 1",
+      "description": "Deskripsi singkat project kamu.",
+      "image": "/images/project-1.svg",
+      "tech": ["React", "Flask"],
+      "demoUrl": "#",
+      "repoUrl": "#"
+    },
+    {
+      "title": "Project 2",
+      "description": "Deskripsi singkat project kamu.",
+      "image": "/images/project-2.svg",
+      "tech": ["Next.js", "Python"],
+      "demoUrl": "#",
+      "repoUrl": "#"
+    }
+  ],
+  "contact": {
+    "email": "you@example.com",
+    "linkedin": "https://linkedin.com/in/username",
+    "github": "https://github.com/username"
+  }
+}
