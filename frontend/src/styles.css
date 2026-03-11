@@ -19,6 +19,14 @@ main {
   padding: 2rem 1rem 4rem;
 }
 
+.card {
+  background: rgba(15, 32, 51, 0.8);
+  border: 1px solid #27425e;
+  border-radius: 18px;
+  padding: 1.25rem;
+  backdrop-filter: blur(2px);
+}
+
 .hero {
   display: grid;
   gap: 2rem;
@@ -40,23 +48,42 @@ main {
   letter-spacing: 0.1rem;
 }
 
-.btn-primary {
+.hero-tagline {
+  max-width: 65ch;
+}
+
+.hero-actions {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn-primary,
+.btn-secondary {
   display: inline-block;
-  margin-top: 0.75rem;
-  background: #66c3ff;
-  color: #04101c;
   text-decoration: none;
   padding: 0.7rem 1rem;
   border-radius: 10px;
   font-weight: 700;
 }
 
+.btn-primary {
+  background: #66c3ff;
+  color: #04101c;
+}
+
+.btn-secondary {
+  border: 1px solid #66c3ff;
+  color: #e8eef8;
+}
+
 section {
-  margin-top: 3rem;
+  margin-top: 1.2rem;
 }
 
 .section-title h2 {
-  margin-bottom: 0.3rem;
+  margin: 0 0 0.3rem;
 }
 
 .section-title p {
@@ -86,7 +113,7 @@ section {
 }
 
 .project-card {
-  background: #0f2033;
+  background: #0c1b2b;
   border: 1px solid #27425e;
   padding: 1rem;
   border-radius: 16px;
@@ -106,13 +133,18 @@ section {
 }
 
 .project-links a,
-.contact-list a {
+.contact-list a,
+footer {
   color: #78c9ff;
 }
 
-.status {
+.status,
+footer {
   text-align: center;
-  margin-top: 5rem;
+}
+
+footer {
+  margin-top: 1.5rem;
 }
 
 @media (max-width: 700px) {

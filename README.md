@@ -1,51 +1,65 @@
-# Portfolio Website (React + Flask) untuk Vercel
+# Portfolio Website (React + Flask) siap deploy ke Vercel
 
 Template ini dibuat supaya kamu tinggal:
 1. Ganti data di `backend/data/portfolio.json`
-2. Masukkan gambar ke `frontend/public/images`
-3. Deploy ke Vercel
+2. Ganti gambar di `frontend/public/images`
+3. Push ke GitHub lalu deploy di Vercel
 
-## Struktur
+## Struktur Proyek
+- `frontend/` → React + Vite (UI portfolio)
+- `backend/` → Flask API + data JSON
+- `api/index.py` → entrypoint serverless Python untuk Vercel
 
-- `frontend/` → React + Vite
-- `backend/` → Flask app + data portfolio
-- `api/index.py` → entrypoint Flask untuk serverless function Vercel
+## Cara Edit Konten
+
+### 1) Teks dan link
+Edit file: `backend/data/portfolio.json`
+
+Field utama:
+- `hero` (nama, role, tagline, foto, link CV)
+- `about`
+- `skills`
+- `projects` (title, description, image, tech, demoUrl, repoUrl)
+- `contact`
+
+### 2) Gambar
+- Simpan file gambar di folder `frontend/public/images/`
+- Update path pada JSON, contoh:
+  - `/images/profile.jpg`
+  - `/images/project-1.jpg`
+
+> Placeholder bawaan memakai format `.svg` agar tetap langsung tampil tanpa aset tambahan.
 
 ## Jalankan Lokal
 
-### 1) Backend Flask
+### Backend (Flask)
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python backend/app.py
 ```
-Backend aktif di `http://127.0.0.1:5000`.
+Backend aktif di: `http://127.0.0.1:5000`
 
-### 2) Frontend React
+### Frontend (React)
 ```bash
 cd frontend
 npm install
-VITE_API_BASE=http://127.0.0.1:5000 npm run dev
+npm run dev
 ```
-Frontend aktif di `http://127.0.0.1:5173`.
+Frontend aktif di: `http://127.0.0.1:5173`
 
-## Cara Edit Konten Portfolio
-
-### Data Teks
-Edit file `backend/data/portfolio.json`.
-
-### Gambar
-- Simpan gambar di `frontend/public/images/`
-- Ubah path gambar di JSON, contoh:
-  - `"/images/profile.svg"`
-  - `"/images/project-1.svg"`
+`vite.config.js` sudah dikonfigurasi proxy `/api` ke backend lokal, jadi tidak wajib set `VITE_API_BASE` saat development.
 
 ## Deploy ke Vercel
-
-1. Push project ini ke GitHub
+1. Push project ke GitHub
 2. Import repo di Vercel
-3. Vercel otomatis membaca `vercel.json`
+3. Vercel akan membaca `vercel.json`
 4. Deploy
 
-Setelah deploy, endpoint API tersedia di `/api/portfolio`.
+Setelah deploy:
+- UI di root domain
+- API di `/api/portfolio`
+
+## Catatan
+Jika kamu punya domain custom, tinggal hubungkan di dashboard Vercel setelah deployment selesai.
